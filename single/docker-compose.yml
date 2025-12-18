@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  immudb-single:
+    image: codenotary/immudb:latest
+    container_name: immudb-single
+    ports:
+      - "3322:3322"
+      - "9497:9497"
+    command:
+      - --admin-password=immudb
+      - --metrics-server=true
+      - --metrics-server-port=9497
+    volumes:
+      - ../data/single:/var/lib/immudb

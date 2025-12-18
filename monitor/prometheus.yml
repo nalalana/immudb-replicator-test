@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "immudb-single"
+    static_configs:
+      - targets: ["host.docker.internal:9497"]
+
+  - job_name: "immudb-primary"
+    static_configs:
+      - targets: ["host.docker.internal:9500"]
+
+  - job_name: "immudb-replica1"
+    static_configs:
+      - targets: ["host.docker.internal:9498"]
+
+  - job_name: "immudb-replica2"
+    static_configs:
+      - targets: ["host.docker.internal:9499"]
