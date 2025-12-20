@@ -8,12 +8,11 @@ services:
       - "3325:3322"
       - "9500:9497"
     command: >
-      --dir=/var/lib/immudb
-      - --admin-password=immudb
-      - --metrics-server=true
-      - --metrics-server-port=9497
+      --dir=/var/lib/immudb_primary
+      --metrics-server=true
+      --metrics-server-port=9497
     volumes:
-      - ../data/primary:/var/lib/immudb
+      - ../data/primary:/var/lib/immudb_primary
 
   immudb-replica1:
     image: codenotary/immudb:latest
@@ -22,15 +21,13 @@ services:
       - "3323:3322"
       - "9498:9497"
     command: >
-      --dir=/var/lib/immudb
-      --replication-enabled
-      --replication-primary-host=immudb-primary
-      --replication-primary-port=3322
-      - --admin-password=immudb
-      - --metrics-server=true
-      - --metrics-server-port=9497
+      --dir=/var/lib/immudb_replica1
+      --pgsql-server=false
+      --metrics-server=false
     volumes:
-      - ../data/replica1:/var/lib/immudb
+      - ../data/replica1:/var/lib/immudb_replica1
+    depends_on:
+      - immudb-primary
 
   immudb-replica2:
     image: codenotary/immudb:latest
@@ -39,13 +36,10 @@ services:
       - "3324:3322"
       - "9499:9497"
     command: >
-      --dir=/var/lib/immudb
-      --replication-enabled
-      --replication-primary-host=immudb-primary
-      --replication-primary-port=3322
-      - --admin-password=immudb
-      - --metrics-server=true
-      - --metrics-server-port=9497
+      --dir=/var/lib/immudb_replica2
+      --pgsql-server=false
+      --metrics-server=false
     volumes:
-      - ../data/replica2:/var/lib/immudb
-
+      - ../data/replica2:/var/lib/immudb_replica2
+    depends_on:
+      - immudb-primary
