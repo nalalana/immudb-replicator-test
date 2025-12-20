@@ -429,9 +429,9 @@ class ReplicatorPerformanceTest:
             # 默认测试配置
             test_configs = [
                 {'total_writes': 1000, 'num_threads': 1, 'batch_size': 100},
+                {'total_writes': 1000, 'num_threads': 2, 'batch_size': 100},
+                {'total_writes': 1000, 'num_threads': 5, 'batch_size': 100},
                 {'total_writes': 1000, 'num_threads': 10, 'batch_size': 100},
-                {'total_writes': 1000, 'num_threads': 20, 'batch_size': 100},
-                {'total_writes': 5000, 'num_threads': 10, 'batch_size': 100},
             ]
         
         self._log("=" * 60)
