@@ -13,6 +13,10 @@ services:
       --metrics-server-port=9497
     volumes:
       - ../data/primary:/var/lib/immudb_primary
+    environment:
+      - IMMUDB_ADMIN_PASSWORD=240423
+    networks:
+      - immudb-network
 
   immudb-replica1:
     image: codenotary/immudb:latest
@@ -28,18 +32,27 @@ services:
       - ../data/replica1:/var/lib/immudb_replica1
     depends_on:
       - immudb-primary
+    environment:
+      - IMMUDB_ADMIN_PASSWORD=240423
+    networks:
+      - immudb-network
 
-  immudb-replica2:
-    image: codenotary/immudb:latest
-    container_name: immudb-replica2
-    ports:
-      - "3324:3322"
-      - "9499:9497"
-    command: >
-      --dir=/var/lib/immudb_replica2
-      --pgsql-server=false
-      --metrics-server=false
-    volumes:
-      - ../data/replica2:/var/lib/immudb_replica2
+  replicator:
+    image: codenotary/immudb-replicator
+    container_name: immudb-replicator
+    environment:
+      - MASTER_ADDRESS=immudb-primary
+      - MASTER_PASSWORD=240423
+      - REPLICA_ADDRESS=immudb-replica1
+      - REPLICA_PASSWORD=240423
+      - DELAY=30
     depends_on:
       - immudb-primary
+      - immudb-replica1
+    networks:
+      - immudb-network
+
+networks:
+  immudb-network:
+    driver: bridge
+
