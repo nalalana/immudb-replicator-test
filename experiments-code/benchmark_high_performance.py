@@ -71,6 +71,7 @@ class HighPerformanceBenchmark:
     
     def setup_test_table(self, table_name: str = "benchmark_entries"):
         """创建测试表（参考官方 stress_tool_sql.go）"""
+        table_name = "benchmark_entries" + str(int(time.time()))
         self._log(f"创建测试表: {table_name}")
         try:
             client = ImmudbClient(f"{self.host}:{self.port}")
@@ -85,7 +86,11 @@ class HighPerformanceBenchmark:
                 "value BLOB",
                 "ts INTEGER"
             )
-            client.closeSession()
+            # 尝试关闭会话，如果失败则忽略（连接会在方法结束时自动关闭）
+            try:
+                client.closeSession()
+            except:
+                pass
             self._log(f"✓ 测试表创建成功: {table_name}")
             return table_name
         except Exception as e:
@@ -539,7 +544,7 @@ def main():
     parser.add_argument('--port', type=int, default=3325, help='immudb 端口')
     parser.add_argument('--username', default='immudb', help='用户名')
     parser.add_argument('--password', default='240423', help='密码')
-    parser.add_argument('--database', default='defaultdb', help='数据库名')
+    parser.add_argument('--database', default='primarydb', help='数据库名')
     parser.add_argument('--write-entries', type=int, default=1_000_000, help='写入记录数（默认 100万）')
     parser.add_argument('--read-entries', type=int, default=1_000_000, help='读取次数（默认 100万）')
     parser.add_argument('--workers', type=int, default=20, help='并发线程数（默认 20）')
