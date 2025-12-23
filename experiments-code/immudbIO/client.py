@@ -2,10 +2,14 @@
 /backend/common/immudbIO/client.py
 immudb连接与基本读写
 """
+import time
 from immudb import constants
 from immudb.client import ImmudbClient
 import uuid
 from typing import List
+import random
+
+MAX_RETRY_COUNT = 10
 
 
 class toumingClient:
@@ -138,21 +142,33 @@ class toumingClient:
 
     def insertToTable(self, table: str, fields: List[str], values: List, params: dict):
         preparedQuery = self.prepareInsertQuery(table, fields, values)
-        if (self.currentTx):
-            return self.currentTx.sqlExec(preparedQuery, params)
+        for _ in range(MAX_RETRY_COUNT):
+            try:
+                if (self.currentTx):
+                    return self.currentTx.sqlExec(preparedQuery, params)
 
-        resp = self.client.sqlExec(preparedQuery, params)
-        assert (len(resp.txs) > 0 and not resp.ongoingTx)
-        return resp
+                resp = self.client.sqlExec(preparedQuery, params)
+                assert (len(resp.txs) > 0 and not resp.ongoingTx)
+                return resp
+            except Exception as e:
+                print(f"插入失败: {e}")
+                time.sleep(random.uniform(0.5, 1.5))
+        return None
 
     def upsertToTable(self, table: str, fields: List[str], values: List, params: dict):
         preparedQuery = self.prepareUpsertQuery(table, fields, values)
         if (self.currentTx):
             return self.currentTx.sqlExec(preparedQuery, params)
 
-        resp = self.client.sqlExec(preparedQuery, params)
-        assert (len(resp.txs) > 0 and not resp.ongoingTx)
-        return resp
+        for _ in range(MAX_RETRY_COUNT):
+            try:
+                resp = self.client.sqlExec(preparedQuery, params)
+                assert (len(resp.txs) > 0 and not resp.ongoingTx)
+                return resp
+            except Exception as e:
+                print(f"插入失败: {e}")
+                time.sleep(random.uniform(0.5, 1.5))
+        return None
 
     def simpleSelect(self, fromWhat: str, whatToSelect: List[str], params: dict, *conditions: List[str],
                      columnNameMode=constants.COLUMN_NAME_MODE_NONE):
@@ -160,8 +176,15 @@ class toumingClient:
             fromWhat, whatToSelect, conditions)
         if (self.currentTx):
             return self.currentTx.sqlQuery(preparedQuery, params, columnNameMode=columnNameMode)
-        result = self.client.sqlQuery(preparedQuery, params, columnNameMode=columnNameMode)
-        return result
+        
+        for _ in range(MAX_RETRY_COUNT):
+            try:
+                result = self.client.sqlQuery(preparedQuery, params, columnNameMode=columnNameMode)
+                return result
+            except Exception as e:
+                print(f"查询失败: {e}")
+                time.sleep(random.uniform(0.5, 1.5))
+        return None
 
     def compare_version(self, a: str, b: str):
         aNumber = a.split("-")
@@ -176,7 +199,13 @@ class toumingClient:
             return 0
 
     def getTableCount(self, table: str):
-        return self.client.sqlQuery(f"SELECT COUNT(*) FROM {table};")[0][0]
+        for _ in range(MAX_RETRY_COUNT):
+            try:
+                return self.client.sqlQuery(f"SELECT COUNT(*) FROM {table};")[0][0]
+            except Exception as e:
+                print(f"获取表数量失败: {e}")
+                time.sleep(random.uniform(0.5, 1.5))
+        return None
 
 
 
