@@ -14,7 +14,7 @@ services:
     volumes:
       - ../data/primary:/var/lib/immudb_primary
     environment:
-      - IMMUDB_ADMIN_PASSWORD=240423
+      - IMMUDB_ADMIN_PASSWORD=immudb
     networks:
       - immudb-network
 
@@ -33,7 +33,7 @@ services:
     depends_on:
       - immudb-primary
     environment:
-      - IMMUDB_ADMIN_PASSWORD=240423
+      - IMMUDB_ADMIN_PASSWORD=immudb
     networks:
       - immudb-network
 
@@ -42,9 +42,9 @@ services:
     container_name: immudb-replicator
     environment:
       - MASTER_ADDRESS=immudb-primary
-      - MASTER_PASSWORD=240423
+      - MASTER_PASSWORD=immudb
       - REPLICA_ADDRESS=immudb-replica1
-      - REPLICA_PASSWORD=240423
+      - REPLICA_PASSWORD=immudb
       - DELAY=30
     depends_on:
       - immudb-primary

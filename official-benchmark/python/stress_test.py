@@ -333,7 +333,7 @@ def main():
     parser.add_argument("--host", default="127.0.0.1", help="immudb 地址")
     parser.add_argument("--port", type=int, default=3325, help="immudb 端口")
     parser.add_argument("--username", default="immudb", help="用户名")
-    parser.add_argument("--password", default="240423", help="密码")
+    parser.add_argument("--password", default="immudb", help="密码")
     parser.add_argument("--database", default="primarydb", help="数据库名")
     parser.add_argument("--workers", type=int, default=20, help="并发线程数")
     parser.add_argument("--entries", type=int, default=1_000_000, help="写入总记录数")

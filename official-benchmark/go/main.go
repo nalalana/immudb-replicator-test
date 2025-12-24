@@ -289,7 +289,7 @@ func main() {
 	host := flag.String("host", "127.0.0.1", "immudb host")
 	port := flag.Int("port", 3325, "immudb port")
 	username := flag.String("username", "immudb", "username")
-	password := flag.String("password", "240423", "password")
+	password := flag.String("password", "immudb", "password")
 	database := flag.String("database", "primarydb", "database name")
 	workers := flag.Int("workers", 20, "number of concurrent workers")
 	entries := flag.Int("entries", 1000000, "total number of entries")
