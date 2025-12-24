@@ -431,8 +431,8 @@ class ReplicatorPerformanceTest:
             test_configs = [
                 {'total_writes': 1000, 'num_threads': 1, 'batch_size': 100},
                 {'total_writes': 1000, 'num_threads': 2, 'batch_size': 100},
-                {'total_writes': 1000, 'num_threads': 5, 'batch_size': 100},
-                {'total_writes': 1000, 'num_threads': 10, 'batch_size': 100},
+                {'total_writes': 1000, 'num_threads': 4, 'batch_size': 100},
+                {'total_writes': 1000, 'num_threads': 8, 'batch_size': 100},
             ]
         
         self._log("=" * 60)
@@ -445,21 +445,22 @@ class ReplicatorPerformanceTest:
         
         # 连接
         self.connect()
-        
-        # 创建测试表
-        self.setup_test_table(table_name)
-        
         all_results = []
         
         # 运行每个测试配置
         for i, config in enumerate(test_configs, 1):
+            current_table_name = f"{table_name}_{i}_{int(time.time())}"
             self._log(f"\n{'=' * 60}")
             self._log(f"测试 {i}/{len(test_configs)}")
             self._log(f"{'=' * 60}")
+            self._log(f"本轮测试表: {current_table_name}")
+            
+            # 为本轮创建独立测试表，避免历史数据影响
+            self.setup_test_table(current_table_name)
             
             # 并发写入测试
             write_result = self.concurrent_write_test(
-                table_name,
+                current_table_name,
                 config['total_writes'],
                 config['num_threads'],
                 config.get('batch_size', 100)
@@ -468,7 +469,7 @@ class ReplicatorPerformanceTest:
             # 验证复制（考虑 replicator delay）
             self._log(f"\n验证数据复制...")
             replication_success, replication_time = self.verify_replication(
-                table_name,
+                current_table_name,
                 config['total_writes'],
                 max_wait=180,  # 最多等待3分钟（考虑 DELAY=30 的情况）
                 replicator_delay=30  # 如果 replicator 设置了 DELAY=30
@@ -490,7 +491,7 @@ class ReplicatorPerformanceTest:
             sample_keys = [f"key_{j}_0" for j in range(min(10, config['num_threads']))]
             correct_count = 0
             for key in sample_keys:
-                if self.read_from_replica(table_name, key):
+                if self.read_from_replica(current_table_name, key):
                     correct_count += 1
             
             self._log(f"✓ 数据正确性: {correct_count}/{len(sample_keys)} 个样本验证通过")
@@ -501,6 +502,7 @@ class ReplicatorPerformanceTest:
                 'replication_success': replication_success,
                 'replication_time_sec': replication_time,
                 'data_correctness': f"{correct_count}/{len(sample_keys)}",
+                'table_name': current_table_name,
                 'test_config': config
             }
             all_results.append(test_result)
