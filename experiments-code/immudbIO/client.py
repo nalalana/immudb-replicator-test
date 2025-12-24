@@ -9,7 +9,10 @@ import uuid
 from typing import List
 import random
 
-MAX_RETRY_COUNT = 10
+MAX_RETRY_COUNT = 1
+
+def set_sleep_time():
+    return random.uniform(0.5, 1.5)
 
 
 class toumingClient:
@@ -152,7 +155,7 @@ class toumingClient:
                 return resp
             except Exception as e:
                 print(f"插入失败: {e}")
-                time.sleep(random.uniform(0.5, 1.5))
+                time.sleep(set_sleep_time())
         return None
 
     def upsertToTable(self, table: str, fields: List[str], values: List, params: dict):
@@ -167,7 +170,7 @@ class toumingClient:
                 return resp
             except Exception as e:
                 print(f"插入失败: {e}")
-                time.sleep(random.uniform(0.5, 1.5))
+                time.sleep(set_sleep_time())
         return None
 
     def simpleSelect(self, fromWhat: str, whatToSelect: List[str], params: dict, *conditions: List[str],
@@ -183,7 +186,7 @@ class toumingClient:
                 return result
             except Exception as e:
                 print(f"查询失败: {e}")
-                time.sleep(random.uniform(0.5, 1.5))
+                time.sleep(set_sleep_time())
         return None
 
     def compare_version(self, a: str, b: str):
@@ -204,7 +207,7 @@ class toumingClient:
                 return self.client.sqlQuery(f"SELECT COUNT(*) FROM {table};")[0][0]
             except Exception as e:
                 print(f"获取表数量失败: {e}")
-                time.sleep(random.uniform(0.5, 1.5))
+                time.sleep(set_sleep_time())
         return None
 
 

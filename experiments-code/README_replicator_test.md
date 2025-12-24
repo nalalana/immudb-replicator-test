@@ -44,7 +44,7 @@ python test_replicator_performance.py \
     --replica-host 127.0.0.1 \
     --replica-port 3323 \
     --username immudb \
-    --password 240423 \
+    --password immudb \
     --database defaultdb
 ```
 
@@ -57,7 +57,7 @@ python test_replicator_performance.py \
 | `--replica-host` | `127.0.0.1` | Replica 节点地址 |
 | `--replica-port` | `3323` | Replica 节点端口 |
 | `--username` | `immudb` | 用户名 |
-| `--password` | `240423` | 密码 |
+| `--password` | `immudb` | 密码 |
 | `--database` | `defaultdb` | 数据库名 |
 | `--writes` | `1000` | 总写入数（单次测试） |
 | `--threads` | `10` | 并发线程数 |
@@ -113,7 +113,7 @@ python test_replicator_performance.py \
 ### 正常执行示例
 
 ```bash
-$ python test_replicator_performance.py --primary-port 3325 --replica-port 3323 --password 240423
+$ python test_replicator_performance.py --primary-port 3325 --replica-port 3323 --password immudb
 
 ============================================================
 Replicator 性能测试套件
@@ -178,7 +178,7 @@ Replica: 127.0.0.1:3323
 ### 包含错误的输出示例
 
 ```bash
-$ python test_replicator_performance.py --primary-port 3325 --replica-port 3323 --password 240423
+$ python test_replicator_performance.py --primary-port 3325 --replica-port 3323 --password immudb
 
 ============================================================
 Replicator 性能测试套件

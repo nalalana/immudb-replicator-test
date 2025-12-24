@@ -23,7 +23,7 @@ class ReplicatorPerformanceTest:
                  replica_host: str = "127.0.0.1",
                  replica_port: int = 3323,
                  username: str = "immudb",
-                 password: str = "240423",
+                 password: str = "immudb",
                  database: str = "primarydb"):
         """
         初始化测试配置
@@ -589,7 +589,7 @@ def main():
     parser.add_argument('--replica-host', default='127.0.0.1', help='Replica 节点地址')
     parser.add_argument('--replica-port', type=int, default=3323, help='Replica 节点端口')
     parser.add_argument('--username', default='immudb', help='用户名')
-    parser.add_argument('--password', default='240423', help='密码')
+    parser.add_argument('--password', default='immudb', help='密码')
     parser.add_argument('--database', default='primarydb', help='数据库名')
     parser.add_argument('--writes', type=int, default=1000, help='总写入数')
     parser.add_argument('--threads', type=int, default=10, help='并发线程数')
