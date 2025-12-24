@@ -21,7 +21,7 @@ class HighPerformanceBenchmark:
                  host: str = "127.0.0.1",
                  port: int = 3325,
                  username: str = "immudb",
-                 password: str = "240423",
+                 password: str = "immudb",
                  database: str = "defaultdb"):
         """
         初始化测试配置
@@ -538,7 +538,7 @@ def main():
     parser.add_argument('--host', default='127.0.0.1', help='immudb 地址')
     parser.add_argument('--port', type=int, default=3325, help='immudb 端口')
     parser.add_argument('--username', default='immudb', help='用户名')
-    parser.add_argument('--password', default='240423', help='密码')
+    parser.add_argument('--password', default='immudb', help='密码')
     parser.add_argument('--database', default='defaultdb', help='数据库名')
     parser.add_argument('--write-entries', type=int, default=1_000_000, help='写入记录数（默认 100万）')
     parser.add_argument('--read-entries', type=int, default=1_000_000, help='读取次数（默认 100万）')
