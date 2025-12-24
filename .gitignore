@@ -4,4 +4,9 @@ data/
 # 忽略所有 txt 和 json 文件
 *.txt
 *.json
+
+# Python 缓存文件
 *.pyc
+__pycache__/
+*.py[cod]
+*$py.class
