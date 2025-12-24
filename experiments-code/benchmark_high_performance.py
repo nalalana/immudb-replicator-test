@@ -22,7 +22,6 @@ class HighPerformanceBenchmark:
                  port: int = 3325,
                  username: str = "immudb",
                  password: str = "immudb",
-                 password: str = "immudb",
                  database: str = "defaultdb"):
         """
         初始化测试配置
