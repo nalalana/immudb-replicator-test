@@ -6,6 +6,7 @@ import time
 import statistics
 from typing import List, Dict, Tuple
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import uuid
 from immudb.client import ImmudbClient
 from immudbIO.client import toumingClient
 import json
@@ -136,8 +137,7 @@ class ReplicatorPerformanceTest:
             # 在 Primary 上创建表
             self.primary_tclient.createTestTable(
                 table_name,
-                "id INTEGER AUTO_INCREMENT PRIMARY KEY",
-                "key_name VARCHAR(255)",
+                "key_name VARCHAR(128) PRIMARY KEY",
                 "value_data VARCHAR(1000)",
                 "timestamp INTEGER",
                 "batch_id INTEGER"
@@ -188,7 +188,8 @@ class ReplicatorPerformanceTest:
         """
         latencies = []
         for i in range(count):
-            key = f"key_{batch_id}_{i}"
+            key_uuid = str(uuid.uuid4())
+            key = key_uuid[:64]
             value = f"value_{batch_id}_{i}_{'x' * 100}"  # 100字符的测试数据
             latency = self.write_single(table_name, key, value, batch_id)
             if latency > 0:
